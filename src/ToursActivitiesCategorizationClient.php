@@ -36,6 +36,8 @@ class ToursActivitiesCategorizationClient extends SharpApiClient
      * @return string Status URL for polling the job result
      * @throws GuzzleException
      * @api
+     *
+     * @deprecated The SharpAPI /tth/ta_product_categories endpoint stops working on 2027-06-16.
      */
     public function categorizeToursActivities(
         string $productName,
@@ -46,6 +48,8 @@ class ToursActivitiesCategorizationClient extends SharpApiClient
         ?string $voiceTone = null,
         ?string $context = null
     ): string {
+        trigger_error('categorizeToursActivities() is deprecated: the SharpAPI /tth/ta_product_categories endpoint stops working on 2027-06-16.', E_USER_DEPRECATED);
+
         $response = $this->makeRequest('POST', '/tth/ta_product_categories', array_filter([
             'content' => $productName,
             'city' => $city,
